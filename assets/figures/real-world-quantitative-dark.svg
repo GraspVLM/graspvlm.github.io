@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 10 624 370" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <title>Real-world grasping success rate (dark mode)</title>
+  <g id="shared-y-axis">
+    <text x="51.000" y="188.000" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">0</text>
+    <text x="51.000" y="154.964" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">25</text>
+    <text x="51.000" y="121.929" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">50</text>
+    <text x="51.000" y="88.893" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">75</text>
+    <text x="51.000" y="55.857" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">100</text>
+    <text x="51.000" y="376.000" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">0</text>
+    <text x="51.000" y="342.964" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">25</text>
+    <text x="51.000" y="309.929" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">50</text>
+    <text x="51.000" y="276.893" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">75</text>
+    <text x="51.000" y="243.857" font-size="12.000" fill="#94A3B8" font-weight="400" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">100</text>
+    <text x="19.000" y="204.000" font-size="14.500" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 19.0 204.00)">Success Rate (%)</text>
+  </g>
+  <g id="panel-food">
+    <text x="124.750" y="27.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Food</text>
+    <rect x="60.000" y="36.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="61.000" x2="188.500" y1="184.000" y2="184.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="61.000" x2="188.500" y1="150.964" y2="150.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="117.929" y2="117.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="84.893" y2="84.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="51.857" y2="51.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="69.000" y="96.786" width="18.700" height="87.214" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="78.350" x2="78.350" y1="87.933" y2="105.638" />
+      <line x1="74.950" x2="81.750" y1="87.933" y2="87.933" />
+      <line x1="74.950" x2="81.750" y1="105.638" y2="105.638" />
+    </g>
+    <rect x="92.200" y="136.429" width="18.700" height="47.571" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="101.550" x2="101.550" y1="127.458" y2="145.399" />
+      <line x1="98.150" x2="104.950" y1="127.458" y2="127.458" />
+      <line x1="98.150" x2="104.950" y1="145.399" y2="145.399" />
+    </g>
+    <rect x="115.400" y="123.214" width="18.700" height="60.786" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="124.750" x2="124.750" y1="113.900" y2="132.528" />
+      <line x1="121.350" x2="128.150" y1="113.900" y2="113.900" />
+      <line x1="121.350" x2="128.150" y1="132.528" y2="132.528" />
+    </g>
+    <rect x="138.600" y="88.857" width="18.700" height="95.143" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="147.950" x2="147.950" y1="80.466" y2="97.248" />
+      <line x1="144.550" x2="151.350" y1="80.466" y2="80.466" />
+      <line x1="144.550" x2="151.350" y1="97.248" y2="97.248" />
+    </g>
+    <rect x="161.800" y="73.000" width="18.700" height="111.000" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="171.150" x2="171.150" y1="66.149" y2="79.851" />
+      <line x1="167.750" x2="174.550" y1="66.149" y2="66.149" />
+      <line x1="167.750" x2="174.550" y1="79.851" y2="79.851" />
+    </g>
+  </g>
+  <g id="panel-household">
+    <text x="270.250" y="27.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Household</text>
+    <rect x="205.500" y="36.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="206.500" x2="334.000" y1="184.000" y2="184.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="206.500" x2="334.000" y1="150.964" y2="150.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="117.929" y2="117.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="84.893" y2="84.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="51.857" y2="51.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="214.500" y="99.429" width="18.700" height="84.571" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="223.850" x2="223.850" y1="90.458" y2="108.399" />
+      <line x1="220.450" x2="227.250" y1="90.458" y2="90.458" />
+      <line x1="220.450" x2="227.250" y1="108.399" y2="108.399" />
+    </g>
+    <rect x="237.700" y="147.000" width="18.700" height="37.000" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="247.050" x2="247.050" y1="138.609" y2="155.391" />
+      <line x1="243.650" x2="250.450" y1="138.609" y2="138.609" />
+      <line x1="243.650" x2="250.450" y1="155.391" y2="155.391" />
+    </g>
+    <rect x="260.900" y="128.500" width="18.700" height="55.500" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="270.250" x2="270.250" y1="119.276" y2="137.724" />
+      <line x1="266.850" x2="273.650" y1="119.276" y2="119.276" />
+      <line x1="266.850" x2="273.650" y1="137.724" y2="137.724" />
+    </g>
+    <rect x="284.100" y="99.429" width="18.700" height="84.571" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="293.450" x2="293.450" y1="90.458" y2="108.399" />
+      <line x1="290.050" x2="296.850" y1="90.458" y2="90.458" />
+      <line x1="290.050" x2="296.850" y1="108.399" y2="108.399" />
+    </g>
+    <rect x="307.300" y="88.857" width="18.700" height="95.143" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="316.650" x2="316.650" y1="80.466" y2="97.248" />
+      <line x1="313.250" x2="320.050" y1="80.466" y2="80.466" />
+      <line x1="313.250" x2="320.050" y1="97.248" y2="97.248" />
+    </g>
+  </g>
+  <g id="panel-electronics">
+    <text x="415.750" y="27.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Electronics</text>
+    <rect x="351.000" y="36.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="352.000" x2="479.500" y1="184.000" y2="184.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="352.000" x2="479.500" y1="150.964" y2="150.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="117.929" y2="117.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="84.893" y2="84.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="51.857" y2="51.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="360.000" y="104.714" width="18.700" height="79.286" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="369.350" x2="369.350" y1="95.559" y2="113.869" />
+      <line x1="365.950" x2="372.750" y1="95.559" y2="95.559" />
+      <line x1="365.950" x2="372.750" y1="113.869" y2="113.869" />
+    </g>
+    <rect x="383.200" y="144.357" width="18.700" height="39.643" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="392.550" x2="392.550" y1="135.793" y2="152.921" />
+      <line x1="389.150" x2="395.950" y1="135.793" y2="135.793" />
+      <line x1="389.150" x2="395.950" y1="152.921" y2="152.921" />
+    </g>
+    <rect x="406.400" y="165.500" width="18.700" height="18.500" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="415.750" x2="415.750" y1="159.016" y2="171.984" />
+      <line x1="412.350" x2="419.150" y1="159.016" y2="159.016" />
+      <line x1="412.350" x2="419.150" y1="171.984" y2="171.984" />
+    </g>
+    <rect x="429.600" y="86.214" width="18.700" height="97.786" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="438.950" x2="438.950" y1="78.017" y2="94.411" />
+      <line x1="435.550" x2="442.350" y1="78.017" y2="78.017" />
+      <line x1="435.550" x2="442.350" y1="94.411" y2="94.411" />
+    </g>
+    <rect x="452.800" y="83.571" width="18.700" height="100.429" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="462.150" x2="462.150" y1="75.590" y2="91.553" />
+      <line x1="458.750" x2="465.550" y1="75.590" y2="75.590" />
+      <line x1="458.750" x2="465.550" y1="91.553" y2="91.553" />
+    </g>
+  </g>
+  <g id="panel-tools">
+    <text x="561.250" y="27.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Tools</text>
+    <rect x="496.500" y="36.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="497.500" x2="625.000" y1="184.000" y2="184.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="497.500" x2="625.000" y1="150.964" y2="150.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="497.500" x2="625.000" y1="117.929" y2="117.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="497.500" x2="625.000" y1="84.893" y2="84.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="497.500" x2="625.000" y1="51.857" y2="51.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="505.500" y="94.143" width="18.700" height="89.857" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="514.850" x2="514.850" y1="85.425" y2="102.860" />
+      <line x1="511.450" x2="518.250" y1="85.425" y2="85.425" />
+      <line x1="511.450" x2="518.250" y1="102.860" y2="102.860" />
+    </g>
+    <rect x="528.700" y="139.071" width="18.700" height="44.929" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="538.050" x2="538.050" y1="130.219" y2="147.924" />
+      <line x1="534.650" x2="541.450" y1="130.219" y2="130.219" />
+      <line x1="534.650" x2="541.450" y1="147.924" y2="147.924" />
+    </g>
+    <rect x="551.900" y="141.714" width="18.700" height="42.286" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="561.250" x2="561.250" y1="132.997" y2="150.432" />
+      <line x1="557.850" x2="564.650" y1="132.997" y2="132.997" />
+      <line x1="557.850" x2="564.650" y1="150.432" y2="150.432" />
+    </g>
+    <rect x="575.100" y="91.500" width="18.700" height="92.500" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="584.450" x2="584.450" y1="82.936" y2="100.064" />
+      <line x1="581.050" x2="587.850" y1="82.936" y2="82.936" />
+      <line x1="581.050" x2="587.850" y1="100.064" y2="100.064" />
+    </g>
+    <rect x="598.300" y="80.929" width="18.700" height="103.071" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="607.650" x2="607.650" y1="73.187" y2="88.670" />
+      <line x1="604.250" x2="611.050" y1="73.187" y2="73.187" />
+      <line x1="604.250" x2="611.050" y1="88.670" y2="88.670" />
+    </g>
+  </g>
+  <g id="panel-deformable">
+    <text x="124.750" y="215.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Deformable</text>
+    <rect x="60.000" y="224.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="61.000" x2="188.500" y1="372.000" y2="372.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="61.000" x2="188.500" y1="338.964" y2="338.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="305.929" y2="305.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="272.893" y2="272.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="61.000" x2="188.500" y1="239.857" y2="239.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="69.000" y="316.500" width="18.700" height="55.500" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="78.350" x2="78.350" y1="307.276" y2="325.724" />
+      <line x1="74.950" x2="81.750" y1="307.276" y2="307.276" />
+      <line x1="74.950" x2="81.750" y1="325.724" y2="325.724" />
+    </g>
+    <rect x="92.200" y="348.214" width="18.700" height="23.786" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="101.550" x2="101.550" y1="341.035" y2="355.394" />
+      <line x1="98.150" x2="104.950" y1="341.035" y2="341.035" />
+      <line x1="98.150" x2="104.950" y1="355.394" y2="355.394" />
+    </g>
+    <rect x="115.400" y="321.786" width="18.700" height="50.214" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="124.750" x2="124.750" y1="312.715" y2="330.857" />
+      <line x1="121.350" x2="128.150" y1="312.715" y2="312.715" />
+      <line x1="121.350" x2="128.150" y1="330.857" y2="330.857" />
+    </g>
+    <rect x="138.600" y="300.643" width="18.700" height="71.357" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="147.950" x2="147.950" y1="291.329" y2="309.957" />
+      <line x1="144.550" x2="151.350" y1="291.329" y2="291.329" />
+      <line x1="144.550" x2="151.350" y1="309.957" y2="309.957" />
+    </g>
+    <rect x="161.800" y="290.071" width="18.700" height="81.929" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="171.150" x2="171.150" y1="281.001" y2="299.142" />
+      <line x1="167.750" x2="174.550" y1="281.001" y2="281.001" />
+      <line x1="167.750" x2="174.550" y1="299.142" y2="299.142" />
+    </g>
+  </g>
+  <g id="panel-toys">
+    <text x="270.250" y="215.500" font-size="14.500" fill="#F8FAFC" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="italic">Toys</text>
+    <rect x="205.500" y="224.000" width="129.500" height="148.000" rx="5" fill="#131820" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <line x1="206.500" x2="334.000" y1="372.000" y2="372.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="206.500" x2="334.000" y1="338.964" y2="338.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="305.929" y2="305.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="272.893" y2="272.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="206.500" x2="334.000" y1="239.857" y2="239.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="214.500" y="274.214" width="18.700" height="97.786" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="223.850" x2="223.850" y1="266.017" y2="282.411" />
+      <line x1="220.450" x2="227.250" y1="266.017" y2="266.017" />
+      <line x1="220.450" x2="227.250" y1="282.411" y2="282.411" />
+    </g>
+    <rect x="237.700" y="295.357" width="18.700" height="76.643" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="247.050" x2="247.050" y1="286.134" y2="304.581" />
+      <line x1="243.650" x2="250.450" y1="286.134" y2="286.134" />
+      <line x1="243.650" x2="250.450" y1="304.581" y2="304.581" />
+    </g>
+    <rect x="260.900" y="308.571" width="18.700" height="63.429" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="270.250" x2="270.250" y1="299.235" y2="317.908" />
+      <line x1="266.850" x2="273.650" y1="299.235" y2="299.235" />
+      <line x1="266.850" x2="273.650" y1="317.908" y2="317.908" />
+    </g>
+    <rect x="284.100" y="266.286" width="18.700" height="105.714" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="293.450" x2="293.450" y1="258.811" y2="273.761" />
+      <line x1="290.050" x2="296.850" y1="258.811" y2="258.811" />
+      <line x1="290.050" x2="296.850" y1="273.761" y2="273.761" />
+    </g>
+    <rect x="307.300" y="261.000" width="18.700" height="111.000" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="316.650" x2="316.650" y1="254.149" y2="267.851" />
+      <line x1="313.250" x2="320.050" y1="254.149" y2="254.149" />
+      <line x1="313.250" x2="320.050" y1="267.851" y2="267.851" />
+    </g>
+  </g>
+  <g id="panel-overall">
+    <text x="415.750" y="215.500" font-size="14.500" fill="#B9EB3D" font-weight="700" text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-style="normal">Overall</text>
+    <rect x="351.000" y="224.000" width="129.500" height="148.000" rx="5" fill="#161D26" stroke="rgba(185,235,61,0.44)" stroke-width="1.250" />
+    <line x1="352.000" x2="479.500" y1="372.000" y2="372.000" stroke="rgba(255,255,255,0.20)" stroke-width="0.900" />
+    <line x1="352.000" x2="479.500" y1="338.964" y2="338.964" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="305.929" y2="305.929" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="272.893" y2="272.893" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <line x1="352.000" x2="479.500" y1="239.857" y2="239.857" stroke="rgba(255,255,255,0.08)" stroke-width="0.700" />
+    <rect x="360.000" y="289.675" width="18.700" height="82.325" rx="1.800" fill="#5FAF72" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="369.350" x2="369.350" y1="285.978" y2="293.372" />
+      <line x1="365.950" x2="372.750" y1="285.978" y2="285.978" />
+      <line x1="365.950" x2="372.750" y1="293.372" y2="293.372" />
+    </g>
+    <text x="372.750" y="281.978" font-size="11.200" fill="#E2E8F0" font-weight="600" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 372.75 281.98)">62.3</text>
+    <rect x="383.200" y="327.071" width="18.700" height="44.929" rx="1.800" fill="#8B81A8" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="392.550" x2="392.550" y1="323.457" y2="330.685" />
+      <line x1="389.150" x2="395.950" y1="323.457" y2="323.457" />
+      <line x1="389.150" x2="395.950" y1="330.685" y2="330.685" />
+    </g>
+    <text x="395.950" y="319.457" font-size="11.200" fill="#E2E8F0" font-weight="600" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 395.95 319.46)">34.0</text>
+    <rect x="406.400" y="323.504" width="18.700" height="48.496" rx="1.800" fill="#C08652" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="415.750" x2="415.750" y1="319.826" y2="327.181" />
+      <line x1="412.350" x2="419.150" y1="319.826" y2="319.826" />
+      <line x1="412.350" x2="419.150" y1="327.181" y2="327.181" />
+    </g>
+    <text x="419.150" y="315.826" font-size="11.200" fill="#E2E8F0" font-weight="600" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 419.15 315.83)">36.7</text>
+    <rect x="429.600" y="280.821" width="18.700" height="91.179" rx="1.800" fill="#60A5FA" stroke="rgba(15,23,42,0.55)" stroke-width="0.600" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="438.950" x2="438.950" y1="277.293" y2="284.350" />
+      <line x1="435.550" x2="442.350" y1="277.293" y2="277.293" />
+      <line x1="435.550" x2="442.350" y1="284.350" y2="284.350" />
+    </g>
+    <text x="442.350" y="273.293" font-size="11.200" fill="#E2E8F0" font-weight="600" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 442.35 273.29)">69.0</text>
+    <rect x="452.800" y="271.571" width="18.700" height="100.429" rx="1.800" fill="#F87171" stroke="#FECACA" stroke-width="1.150" />
+    <g stroke="#F8FAFC" stroke-width="1.000" stroke-linecap="round" opacity="0.90">
+      <line x1="462.150" x2="462.150" y1="268.313" y2="274.830" />
+      <line x1="458.750" x2="465.550" y1="268.313" y2="268.313" />
+      <line x1="458.750" x2="465.550" y1="274.830" y2="274.830" />
+    </g>
+    <text x="465.550" y="264.313" font-size="11.200" fill="#FECACA" font-weight="700" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" transform="rotate(-90 465.55 264.31)">76.0</text>
+  </g>
+  <g id="legend">
+    <rect x="496.500" y="224.000" width="129.500" height="148.000" rx="5" fill="#11161D" stroke="rgba(255,255,255,0.10)" stroke-width="0.800" />
+    <text x="505.500" y="242.000" font-size="11.800" fill="#94A3B8" font-weight="700" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">Methods</text>
+    <line x1="504.500" x2="618.000" y1="248.000" y2="248.000" stroke="rgba(255,255,255,0.10)" stroke-width="0.700" />
+    <rect x="505.000" y="261.800" width="10.500" height="8.800" rx="1.600" fill="#5FAF72" stroke="none" stroke-width="0.000" />
+    <text x="519.500" y="270.000" font-size="10.500" fill="#CBD5E1" font-weight="400" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">GPT-6 Astra</text>
+    <rect x="505.000" y="284.800" width="10.500" height="8.800" rx="1.600" fill="#8B81A8" stroke="none" stroke-width="0.000" />
+    <text x="519.500" y="293.000" font-size="10.500" fill="#CBD5E1" font-weight="400" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">LGGD</text>
+    <rect x="505.000" y="307.800" width="10.500" height="8.800" rx="1.600" fill="#C08652" stroke="none" stroke-width="0.000" />
+    <text x="519.500" y="316.000" font-size="10.500" fill="#CBD5E1" font-weight="400" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">RealVLG-R1-7B</text>
+    <rect x="505.000" y="330.800" width="10.500" height="8.800" rx="1.600" fill="#60A5FA" stroke="none" stroke-width="0.000" />
+    <text x="519.500" y="339.000" font-size="10.500" fill="#CBD5E1" font-weight="400" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">GraspVLM (G)</text>
+    <rect x="505.000" y="353.800" width="10.500" height="8.800" rx="1.600" fill="#F87171" stroke="#FECACA" stroke-width="0.950" />
+    <text x="519.500" y="362.000" font-size="10.500" fill="#FFFFFF" font-weight="700" text-anchor="start" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">GraspVLM (O)</text>
+  </g>
+</svg>

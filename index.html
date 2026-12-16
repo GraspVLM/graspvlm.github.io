@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GraspVLM: A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping</title>
+  <meta name="description" content="GraspVLM is a native vision-language model framework that formulates each grasp pose as an atomic decoding block for efficient and generalizable open-vocabulary grasping.">
+  <meta property="og:title" content="GraspVLM: Open-Vocabulary Robotic Grasping">
+  <meta property="og:description" content="A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/cover_hero_piper_dark.png">
+  <link rel="stylesheet" href="styles/main.css?v=15">
+</head>
+<body id="top">
+  <!-- Inline SVG sprite for equal-contributor balance scale icon (matching HTML video cover) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="icon-equal" viewBox="0 0 24 24">
+      <circle cx="12" cy="3.2" r="1.5" fill="#E5E7EB"/>
+      <rect x="11.1" y="4.2" width="1.8" height="14.6" rx="0.8" fill="#D1D5DB"/>
+      <path d="M5 7.5 H19" stroke="#E5E7EB" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6.2 7.8 L3.2 14.2 M6.2 7.8 L9.2 14.2 M17.8 7.8 L14.8 14.2 M17.8 7.8 L20.8 14.2" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M2.5 14.2 H9.9 A3.7 3.2 0 0 1 2.5 14.2 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="0.6"/>
+      <path d="M14.1 14.2 H21.5 A3.7 3.2 0 0 1 14.1 14.2 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="0.6"/>
+      <path d="M7.4 20.8 C7.4 18.8 9.4 18.0 12 18.0 C14.6 18.0 16.6 18.8 16.6 20.8 Z" fill="#EAB308" stroke="#CA8A04" stroke-width="0.6"/>
+    </symbol>
+  </svg>
+  <!-- ======================================================================
+       Sticky Primary Navigation
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">GraspVLM</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#video">Video</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a class="nav-citation" href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Hero Section (Full-Bleed Dark Studio PiPER)
+         ==================================================================== -->
+    <section class="hero" aria-label="Project overview">
+      <img class="hero-bg" src="assets/photos/cover_hero_piper_dark.png" alt="AgileX PiPER robotic arm with wrist-mounted Intel RealSense D455 camera above cluttered tabletop objects">
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-wordmark">GraspVLM</div>
+        <h1 class="hero-title">A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping</h1>
+
+        <div class="author-meta">
+          <p class="author-list">
+            <span class="author-item"><a class="author-link" href="https://sixu-yan.github.io/" target="_blank" rel="noopener noreferrer">Sixu Yan</a><sup>1</sup><svg class="author-icon-eq" aria-label="Equal contributor"><use href="#icon-equal"/></svg>,</span>
+            <span class="author-item">Zhengheng Cao<sup>1</sup><svg class="author-icon-eq" aria-label="Equal contributor"><use href="#icon-equal"/></svg>,</span>
+            <span class="author-item"><a class="author-link" href="https://owl-10.github.io/yongkangli/" target="_blank" rel="noopener noreferrer">Yongkang Li</a><sup>1</sup>,</span>
+            <span class="author-item">Shikang Wang<sup>1</sup>,</span>
+            <span class="author-item"><a class="author-link" href="https://make3dworld.com/" target="_blank" rel="noopener noreferrer">Ke Ma</a><sup>2</sup>,</span>
+            <span class="author-item"><a class="author-link" href="https://eic.hust.edu.cn/professor/liuwenyu/" target="_blank" rel="noopener noreferrer">Wenyu Liu</a><sup>1</sup>,</span>
+            <span class="author-item"><a class="author-link" href="https://liuhx111.github.io/" target="_blank" rel="noopener noreferrer">Hangxin Liu</a><sup>3</sup><span class="author-icon-mail" aria-label="Corresponding author">&#x2709;&#xFE0F;</span>,</span>
+            <span class="author-item">Tian Xia<sup>1</sup><span class="author-icon-mail" aria-label="Corresponding author">&#x2709;&#xFE0F;</span>,</span>
+            <span class="author-item">and <a class="author-link" href="https://xwcv.github.io/" target="_blank" rel="noopener noreferrer">Xinggang Wang</a><sup>1</sup><span class="author-icon-mail" aria-label="Corresponding author">&#x2709;&#xFE0F;</span></span>
+          </p>
+          <p class="affiliations">
+            <span><sup>1</sup>Huazhong University of Science and Technology (HUST)</span>
+            <span><sup>2</sup>Tongji University (TJU)</span>
+            <span><sup>3</sup>Peking University (PKU)</span>
+          </p>
+          <div class="author-legend">
+            <span><svg class="author-legend-eq" aria-hidden="true"><use href="#icon-equal"/></svg>Equal contributors</span>
+            <span><span class="author-legend-mail" aria-hidden="true">&#x2709;&#xFE0F;</span>Corresponding authors</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-pill primary" href="#video">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <span>Presentation Video</span>
+          </a>
+          <a class="btn-pill" href="#" data-soon="Paper PDF link will be added upon publication.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Paper</span>
+            <span class="soon-tag">Soon</span>
+          </a>
+          <a class="btn-pill" href="#" data-soon="Code and checkpoints will be released upon acceptance.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Code</span>
+            <span class="soon-tag">Soon</span>
+          </a>
+          <a class="btn-pill" href="#citation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/><path d="M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/></svg>
+            <span>Citation</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Presentation Video
+         ==================================================================== -->
+    <section id="video" class="section">
+      <div class="container">
+        <h2 class="section-eyebrow">Presentation Video</h2>
+        <div class="video-stage" id="presentationStage">
+          <iframe
+            src="https://www.youtube.com/embed/CwQwqq7CBtw?rel=0"
+            title="GraspVLM Presentation Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 / Abstract
+         ==================================================================== -->
+    <section id="abstract" class="section section-alt">
+      <div class="container">
+        <h2 class="section-eyebrow">01 / Abstract</h2>
+        <div class="abstract-box">
+          <p>
+            Generating accurate, multi-candidate grasp poses from language instructions in real time remains a key challenge for vision-language models (VLMs). Existing VLM-based methods either rely on task-specific decoders decoupled from the VLM generative space, or directly generate grasp parameters token by token, limiting cross-task knowledge transfer, causing high multi-candidate decoding latency, and failing to optimize overall candidate quality and diversity. To address these limitations, we propose <strong>GraspVLM</strong>, a native VLM framework for efficient and generalizable open-vocabulary grasping. Specifically, it formulates each grasp pose as an atomic decoding block and integrates three core components: (i) <strong>Progressive Grasp Generation (PGG)</strong>, which effectively transfers localization knowledge to open-vocabulary grasp prediction via a Chain-of-Thought (CoT) pipeline; (ii) <strong>Parallel Grasp Decoding (PGD)</strong>, which predicts each grasp block in parallel to reduce decoding latency; and (iii) <strong>Set-Aware Grasp Optimization (SAGO)</strong>, which applies block-level reinforcement learning (RL) to jointly optimize grasp quality and candidate complementarity.
+          </p>
+          <p>
+            Evaluated with RGB-only inputs on OCID-VLG, RealVLG-11B, and Grasp-Anything++, <strong>GraspVLM</strong> achieves state-of-the-art accuracy and strong cross-category generalization, reduces multi-candidate decoding latency by over fivefold relative to token-by-token decoding, and outperforms supervised as well as token- and sequence-level RL baselines in both candidate accuracy and diversity. In real-world cluttered scenes with novel objects, <strong>GraspVLM</strong> further achieves real-time multi-candidate inference, reliable fallback via complementary candidates, and sustained execution stability in multi-step clutter clearing without workspace resets. Overall, our evaluations demonstrate that <strong>GraspVLM</strong> provides a practical native VLM paradigm for efficient, generalizable, and robust robotic grasping.
+          </p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card" style="--accent: var(--crimson);">
+            <div class="kpi-kicker">Open-Vocabulary Generalization</div>
+            <div class="kpi-value">76.0% SR &middot; SOTA</div>
+            <p class="kpi-desc">Leads all 3 RGB-only VLG benchmarks and achieves <strong>76.0% success</strong> across 300 cluttered real trials.</p>
+          </div>
+          <div class="kpi-card" style="--accent: var(--lime);">
+            <div class="kpi-kicker">Real-Time Inference Efficiency</div>
+            <div class="kpi-value">5.7&times; Faster &middot; 0.42&thinsp;s</div>
+            <p class="kpi-desc">Parallel block decoding cuts latency by <strong>5.7&times;</strong>, predicting full grasp sets in <strong>0.42&thinsp;s</strong> on a single RTX 3090.</p>
+          </div>
+          <div class="kpi-card" style="--accent: var(--blue);">
+            <div class="kpi-kicker">Multi-Candidate Selection</div>
+            <div class="kpi-value">24.2% Recovery</div>
+            <p class="kpi-desc">Complementary candidates recover <strong>24.2% of Top-1 failures</strong> in clutter (vs. 9.8% without SAGO).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 / Method
+         ==================================================================== -->
+    <section id="method" class="section">
+      <div class="container">
+        <h2 class="section-eyebrow">02 / Method</h2>
+
+        <p class="section-lead">
+          Built on a native-resolution VLM, GraspVLM models each planar grasp pose as a 6-token <strong>atomic decoding block</strong> over a shared vocabulary—unifying target grounding, parallel decoding, and set-level optimization within one generative stream.
+        </p>
+
+        <!-- Full Unified Architecture Diagram -->
+        <figure class="figure-card" style="margin:0;">
+          <div class="figure-canvas">
+            <img src="assets/figures/architecture-dark.svg" alt="Unified architecture of GraspVLM showing PGG, PGD, and SAGO" loading="lazy" data-zoom data-caption="Overview of GraspVLM: (a) Progressive Grasp Generation (PGG), (b) Parallel Grasp Decoding (PGD) with hybrid blockwise attention, and (c) Set-Aware Grasp Optimization (SAGO) via block-level RL.">
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Overview of GraspVLM.</strong> Unified framework integrating (a) <strong>PGG</strong> and (b) <strong>PGD</strong> during training and inference, followed by (c) block-level RL post-training via <strong>SAGO</strong>.
+          </figcaption>
+        </figure>
+
+        <!-- Three Core Components -->
+        <div class="method-pillars">
+          <article class="pillar-card" style="--accent: var(--crimson);">
+            <h3>Progressive Grasp Generation (PGG)</h3>
+            <p>
+              Chains target localization into grasp prediction, co-training with grasp-free grounding data to generalize to unseen object categories.
+            </p>
+          </article>
+
+          <article class="pillar-card" style="--accent: var(--lime);">
+            <h3>Parallel Grasp Decoding (PGD)</h3>
+            <p>
+              Uses a hybrid blockwise attention mask to decode all six grasp tokens in parallel while attending causally across successive candidates.
+            </p>
+          </article>
+
+          <article class="pillar-card" style="--accent: var(--blue);">
+            <h3>Set-Aware Grasp Optimization (SAGO)</h3>
+            <p>
+              Optimizes atomic grasp blocks via reinforcement learning with rewards for target consistency, grasp quality, and candidate diversity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 / Experiments
+         ==================================================================== -->
+    <section id="experiments" class="section section-alt">
+      <div class="container">
+        <h2 class="section-eyebrow">03 / Experiments</h2>
+        <p class="section-lead" style="text-align:center;">
+          We systematically evaluate GraspVLM across <span class="kw-emerald">three public VLG benchmarks</span>, <span class="kw-blue">controlled ablations</span>, <span class="kw-amber">300 real-world cluttered trials</span>, and <span class="kw-teal">continuous clutter clearing</span>.
+        </p>
+
+        <!-- 4-Card Experiment Overview Matrix -->
+        <div class="exp-matrix" role="navigation" aria-label="Experiment sections overview">
+          <a class="exp-q-card" href="#exp-benchmarks" style="--q-color: var(--emerald); --q-border: rgba(67,183,120,0.45); --q-bg: rgba(67,183,120,0.12);">
+            <div class="exp-q-head">
+              <span class="exp-q-badge">E1</span>
+              <h3>Public Benchmarks</h3>
+            </div>
+            <p>RGB-only SOTA results across OCID-VLG, RealVLG-11B, and Grasp-Anything++.</p>
+          </a>
+
+          <a class="exp-q-card" href="#exp-ablations" style="--q-color: var(--blue); --q-border: rgba(90,163,232,0.45); --q-bg: rgba(90,163,232,0.12);">
+            <div class="exp-q-head">
+              <span class="exp-q-badge">E2</span>
+              <h3>Component Ablations</h3>
+            </div>
+            <p>Controlled ablations of PGG transfer, PGD parallel decoding, and SAGO RL.</p>
+          </a>
+
+          <a class="exp-q-card" href="#exp-realworld" style="--q-color: var(--amber); --q-border: rgba(240,163,61,0.45); --q-bg: rgba(240,163,61,0.12);">
+            <div class="exp-q-head">
+              <span class="exp-q-badge">E3</span>
+              <h3>Real-World Grasping</h3>
+            </div>
+            <p>300 cluttered trials on 60 novel objects, 0.42&thinsp;s inference, and interactive 6-category demos.</p>
+          </a>
+
+          <a class="exp-q-card" href="#exp-continuous" style="--q-color: var(--teal); --q-border: rgba(62,196,190,0.45); --q-bg: rgba(62,196,190,0.12);">
+            <div class="exp-q-head">
+              <span class="exp-q-badge">E4</span>
+              <h3>Continuous Clearing</h3>
+            </div>
+            <p>Multi-step cluttered table clearing across 4 scenes (40 objects) without workspace resets.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sticky Experiment Quick-Nav -->
+      <div class="exp-quicknav-wrap">
+        <div class="container">
+          <nav class="exp-quicknav" aria-label="Experiment quick navigation">
+            <a class="quick-pill active" href="#exp-benchmarks" style="--pill-color: var(--emerald); --pill-bg: var(--emerald-soft);">E1 &middot; Public Benchmarks</a>
+            <a class="quick-pill" href="#exp-ablations" style="--pill-color: var(--blue); --pill-bg: var(--blue-soft);">E2 &middot; Component Ablations</a>
+            <a class="quick-pill" href="#exp-realworld" style="--pill-color: var(--amber); --pill-bg: var(--amber-soft);">E3 &middot; Real-World Grasping</a>
+            <a class="quick-pill" href="#exp-continuous" style="--pill-color: var(--teal); --pill-bg: var(--teal-soft);">E4 &middot; Continuous Clearing</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- ================================================================
+             E1: Public VLG Benchmarks (Interactive Switcher)
+             ================================================================ -->
+        <article id="exp-benchmarks" class="exp-panel" style="--panel-color: var(--emerald);">
+          <div class="exp-panel-header">
+            <div class="exp-panel-kicker">Experiment (1 / 4) &middot; Public Benchmarks</div>
+            <h3 class="exp-panel-title">State-of-the-Art RGB-Only Accuracy Across Three VLG Benchmarks</h3>
+            <p class="exp-panel-desc">
+              Using only RGB inputs and a 3B decoder, GraspVLM surpasses fusion decoders, modular pipelines, RGB-D methods, and 7B autoregressive VLMs.
+            </p>
+          </div>
+
+          <div class="seg-bar seg-bar-full" role="tablist" aria-label="Select benchmark" data-tab-group="benchmarks" style="--seg-bg: var(--emerald-soft); --seg-border: rgba(67,183,120,0.48); --seg-accent: var(--emerald);">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="ocid">
+              <span>OCID-VLG (Multi)</span>
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="realvlg">
+              <span>RealVLG-11B (GraspNet-VLG)</span>
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="ga">
+              <span>Grasp-Anything++</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: OCID-VLG -->
+          <div class="tab-pane active" data-tab-pane="benchmarks" data-tab-id="ocid">
+            <div class="bench-split">
+              <div class="table-card">
+                <h4 class="table-title">Comparison on OCID-VLG <em>Multi</em> (%)</h4>
+                <div class="table-scroll">
+                  <table class="acad-table" style="--row-highlight: rgba(67,183,120,0.16); --row-border: rgba(67,183,120,0.45);">
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Input</th>
+                        <th>J@1 (&uarr;)</th>
+                        <th>J@5 (&uarr;)</th>
+                        <th>J@Any (&uarr;)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>CROG</td><td>RGB</td><td>77.2</td><td>&mdash;</td><td>87.7</td></tr>
+                      <tr><td>CLIP + MHSA</td><td>RGB</td><td>82.5</td><td>87.7</td><td>&mdash;</td></tr>
+                      <tr><td>EfficientGrasp + CLIP</td><td>RGB</td><td>79.2</td><td>82.4</td><td>&mdash;</td></tr>
+                      <tr><td>HiFi-CS</td><td>RGB</td><td>70.5</td><td>79.1</td><td>&mdash;</td></tr>
+                      <tr><td>ETRG-A (R50)</td><td>RGB</td><td>81.2</td><td>&mdash;</td><td>89.1</td></tr>
+                      <tr><td>ETRG-A (R101)</td><td>RGB</td><td>82.3</td><td>&mdash;</td><td>91.1</td></tr>
+                      <tr><td>LGGD</td><td>RGB</td><td>85.4</td><td>90.2</td><td>&mdash;</td></tr>
+                      <tr><td>MapleGrasp</td><td>RGB</td><td>88.2</td><td><span class="u">93.0</span></td><td>&mdash;</td></tr>
+                      <tr><td>ETRG-A (R50)</td><td>RGB-D</td><td>89.1</td><td>&mdash;</td><td>92.2</td></tr>
+                      <tr><td>ETRG-A (R101)</td><td>RGB-D</td><td><span class="u">89.4</span></td><td>&mdash;</td><td><span class="u">93.5</span></td></tr>
+                      <tr class="ours">
+                        <td>GraspVLM (ours)</td><td>RGB</td>
+                        <td>93.6<span class="gain">+4.2</span></td>
+                        <td>94.7<span class="gain">+1.7</span></td>
+                        <td>94.7<span class="gain">+1.2</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">Best and second-best results are in <strong>bold</strong> and <span style="text-decoration:underline;">underlined</span>, respectively.</p>
+              </div>
+
+              <div class="bench-stack">
+                <div class="insight-box" style="--accent: var(--emerald);">
+                  <div class="insight-stats">
+                    <div class="stat-item"><div class="stat-num">93.6%</div><div class="stat-lbl">J@1 (RGB-Only)</div></div>
+                    <div class="stat-item"><div class="stat-num">+5.4 pts</div><div class="stat-lbl">vs. MapleGrasp (RGB)</div></div>
+                    <div class="stat-item"><div class="stat-num">+4.2 pts</div><div class="stat-lbl">vs. ETRG-A (RGB-D)</div></div>
+                  </div>
+                  <p>
+                    Handles object keywords, direct descriptions, and spatial queries using RGB alone—outperforming both RGB and RGB-D baselines.
+                  </p>
+                </div>
+
+                <div class="qual-grid-3">
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-hero-1.svg" alt="OCID-VLG keyword example: The banana" loading="lazy" data-zoom data-caption="OCID-VLG (Object Keyword): “The banana”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--blue-soft); color:var(--blue);">Keyword</span>
+                      <span class="qual-query">&ldquo;The banana&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-hero-2.svg" alt="OCID-VLG direct description example: Grasp the white keyboard" loading="lazy" data-zoom data-caption="OCID-VLG (Direct Description): “Grasp the white keyboard”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--lime-soft); color:var(--lime);">Direct</span>
+                      <span class="qual-query">&ldquo;Grasp the white keyboard&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-hero-3.svg" alt="OCID-VLG spatial instruction example: Pick the leftmost marker" loading="lazy" data-zoom data-caption="OCID-VLG (Spatial Instruction): “Pick the leftmost marker”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Spatial</span>
+                      <span class="qual-query">&ldquo;Pick the leftmost marker&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-kw2-top5.svg" alt="OCID-VLG keyword example: Corn flakes box" loading="lazy" data-zoom data-caption="OCID-VLG (Object Keyword): “Corn flakes box”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--blue-soft); color:var(--blue);">Keyword</span>
+                      <span class="qual-query">&ldquo;Corn flakes box&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-dir2-top5.svg" alt="OCID-VLG direct description example: Pick the plain mug" loading="lazy" data-zoom data-caption="OCID-VLG (Direct Description): “Pick the plain mug”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--lime-soft); color:var(--lime);">Direct</span>
+                      <span class="qual-query">&ldquo;Pick the plain mug&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/ocid-spa1-top5.svg" alt="OCID-VLG spatial instruction example: Pass the hand towel left of soda" loading="lazy" data-zoom data-caption="OCID-VLG (Spatial Instruction): “Pass the hand towel left of soda”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Spatial</span>
+                      <span class="qual-query">&ldquo;Hand towel left of soda&rdquo;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: RealVLG-11B -->
+          <div class="tab-pane" data-tab-pane="benchmarks" data-tab-id="realvlg">
+            <div class="bench-stack">
+              <div class="table-card">
+                <h4 class="table-title">Comparison on GraspNet-VLG from RealVLG-11B (%)</h4>
+                <p class="table-subtitle">10% GraspNet-VLG official protocol (RGB-only).</p>
+                <div class="table-scroll">
+                  <table class="acad-table compact" style="--row-highlight: rgba(67,183,120,0.16); --row-border: rgba(67,183,120,0.45);">
+                    <thead>
+                      <tr>
+                        <th rowspan="2">Method</th>
+                        <th colspan="4">Seen (&uarr;)</th>
+                        <th colspan="4">Similar (&uarr;)</th>
+                        <th colspan="4">Novel (&uarr;)</th>
+                      </tr>
+                      <tr>
+                        <th>gIoU</th><th>cIoU</th><th>mIoU</th><th>gAcc</th>
+                        <th>gIoU</th><th>cIoU</th><th>mIoU</th><th>gAcc</th>
+                        <th>gIoU</th><th>cIoU</th><th>mIoU</th><th>gAcc</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="group-row"><td colspan="13">Zero-shot evaluation</td></tr>
+                      <tr><td>Qwen-VL-Max</td><td><span class="u">92.3</span></td><td><span class="u">93.2</span></td><td>16.0</td><td>16.7</td><td><span class="u">89.4</span></td><td><span class="u">90.0</span></td><td>14.9</td><td>7.1</td><td>88.4</td><td>88.8</td><td>8.1</td><td>5.4</td></tr>
+                      <tr><td>Gemini 2.5 Flash</td><td>60.1</td><td>61.5</td><td>3.2</td><td>1.2</td><td>59.2</td><td>60.5</td><td>2.5</td><td>2.2</td><td>62.6</td><td>63.7</td><td>3.4</td><td>1.9</td></tr>
+                      <tr><td>Qwen2.5-VL-3B</td><td>50.0</td><td>51.9</td><td>4.3</td><td>2.9</td><td>51.2</td><td>52.4</td><td>4.0</td><td>1.4</td><td>52.9</td><td>53.7</td><td>3.1</td><td>1.3</td></tr>
+                      <tr><td>Qwen2.5-VL-7B</td><td>56.8</td><td>58.3</td><td>4.1</td><td>1.8</td><td>57.3</td><td>57.9</td><td>3.2</td><td>0.0</td><td>55.6</td><td>56.8</td><td>1.6</td><td>0.0</td></tr>
+                      <tr class="group-row"><td colspan="13">Task-specific fine-tuning</td></tr>
+                      <tr><td>Qwen2.5-VL-3B + SFT</td><td>56.4</td><td>57.1</td><td>3.4</td><td>1.7</td><td>54.7</td><td>55.9</td><td>3.6</td><td>2.1</td><td>57.2</td><td>58.6</td><td>4.4</td><td>1.5</td></tr>
+                      <tr><td>RealVLG-R1-3B (GRPO)</td><td>87.2</td><td>87.6</td><td><span class="u">34.7</span></td><td><span class="u">40.3</span></td><td>86.5</td><td>87.1</td><td>28.2</td><td>31.9</td><td>78.5</td><td>79.5</td><td>16.3</td><td>17.1</td></tr>
+                      <tr><td>RealVLG-R1-3B (GSPO)</td><td>87.7</td><td>88.4</td><td>29.2</td><td>33.6</td><td>84.6</td><td>85.3</td><td>27.6</td><td>30.6</td><td>78.0</td><td>79.3</td><td>15.3</td><td>9.1</td></tr>
+                      <tr><td>Qwen2.5-VL-7B + SFT</td><td>64.8</td><td>63.5</td><td>5.1</td><td>3.1</td><td>66.7</td><td>62.7</td><td>4.6</td><td>2.7</td><td>64.9</td><td>65.2</td><td>3.5</td><td>1.4</td></tr>
+                      <tr><td>RealVLG-R1-7B (GRPO)</td><td>88.0</td><td>88.5</td><td>32.2</td><td>39.3</td><td>83.4</td><td>84.2</td><td><span class="u">28.8</span></td><td><span class="u">36.3</span></td><td>84.6</td><td>85.4</td><td><span class="u">17.0</span></td><td><span class="u">19.1</span></td></tr>
+                      <tr><td>RealVLG-R1-7B (GSPO)</td><td>89.0</td><td>89.6</td><td>33.6</td><td>32.8</td><td>86.4</td><td>86.9</td><td>27.9</td><td>30.2</td><td><span class="u">88.5</span></td><td><span class="u">88.9</span></td><td>16.5</td><td>18.3</td></tr>
+                      <tr class="ours">
+                        <td>GraspVLM (ours, 3B)</td>
+                        <td>93.3</td><td>93.5</td><td>36.7</td><td>60.9</td>
+                        <td>90.0</td><td>91.3</td><td>30.5</td><td>50.2</td>
+                        <td>89.7</td><td>90.3</td><td>21.9</td><td>31.5</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">Best and second-best results are in <strong>bold</strong> and <span style="text-decoration:underline;">underlined</span>, respectively.</p>
+              </div>
+
+              <div class="bench-split rv-split">
+                <div class="insight-box" style="--accent: var(--emerald);">
+                  <div class="insight-stats">
+                    <div class="stat-item"><div class="stat-num">+20.6</div><div class="stat-lbl">Seen gAcc vs. RealVLG-R1</div></div>
+                    <div class="stat-item"><div class="stat-num">+13.9</div><div class="stat-lbl">Similar gAcc vs. RealVLG-R1</div></div>
+                    <div class="stat-item"><div class="stat-num">+12.4</div><div class="stat-lbl">Novel gAcc vs. RealVLG-R1</div></div>
+                  </div>
+                  <p>
+                    Our 3B model ranks first across all 12 metrics on Seen, Similar, and Novel splits, outperforming 7B RL-trained RealVLG-R1 baselines.
+                  </p>
+                  <div class="vbar-chart-wrap">
+                    <svg class="vbar-svg" viewBox="4 0 568 286" role="img" aria-label="Grouped vertical bar chart comparing gAcc across Seen, Similar, and Novel splits on RealVLG-11B">
+                      <defs>
+                        <linearGradient id="rvOursGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#b7ff22"/>
+                          <stop offset="100%" stop-color="#43b778"/>
+                        </linearGradient>
+                      </defs>
+
+                      <!-- Top Legend (2 Rows x 3 Equal Columns: 3 on top, 2 on bottom left-aligned) -->
+                      <g font-size="12.2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">
+                        <!-- Row 1: Col 1, Col 2, Col 3 -->
+                        <rect x="40" y="6" width="10.5" height="10.5" rx="2.2" fill="#525e6e"/>
+                        <text x="55" y="15.5" fill="#aeb6ad">Qwen-VL-Max</text>
+
+                        <rect x="220" y="6" width="10.5" height="10.5" rx="2.2" fill="#6f7f94"/>
+                        <text x="235" y="15.5" fill="#aeb6ad">RealVLG-R1-7B (GSPO)</text>
+
+                        <rect x="400" y="6" width="10.5" height="10.5" rx="2.2" fill="#4c82b6"/>
+                        <text x="415" y="15.5" fill="#aeb6ad">RealVLG-R1-3B (GRPO)</text>
+
+                        <!-- Row 2: Col 1, Col 2 -->
+                        <rect x="40" y="26" width="10.5" height="10.5" rx="2.2" fill="#7ab2e8"/>
+                        <text x="55" y="35.5" fill="#aeb6ad">RealVLG-R1-7B (GRPO)</text>
+
+                        <rect x="220" y="26" width="10.5" height="10.5" rx="2.2" fill="url(#rvOursGrad)"/>
+                        <text x="235" y="35.5" fill="#ffffff" font-weight="700">GraspVLM (3B, Ours)</text>
+                      </g>
+
+                      <!-- Horizontal Gridlines & Y-Axis -->
+                      <g font-size="11.5" fill="#949e95" text-anchor="end" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">
+                        <line x1="42" y1="82" x2="566" y2="82" stroke="rgba(243,244,239,0.09)" stroke-dasharray="3 3"/>
+                        <text x="34" y="86">60%</text>
+
+                        <line x1="42" y1="138" x2="566" y2="138" stroke="rgba(243,244,239,0.09)" stroke-dasharray="3 3"/>
+                        <text x="34" y="142">40%</text>
+
+                        <line x1="42" y1="194" x2="566" y2="194" stroke="rgba(243,244,239,0.09)" stroke-dasharray="3 3"/>
+                        <text x="34" y="198">20%</text>
+
+                        <line x1="42" y1="250" x2="566" y2="250" stroke="rgba(243,244,239,0.26)" stroke-width="1"/>
+                        <text x="34" y="254">0%</text>
+                      </g>
+
+                      <!-- Group 1: Seen gAcc -->
+                      <g text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">
+                        <rect x="60" y="203.2" width="24" height="46.8" rx="3.5" fill="#525e6e"/>
+                        <text x="72" y="197.5" font-size="11" fill="#a8b0a8">16.7</text>
+
+                        <rect x="89" y="158.2" width="24" height="91.8" rx="3.5" fill="#6f7f94"/>
+                        <text x="101" y="152.5" font-size="11" fill="#bcc4ce">32.8</text>
+
+                        <rect x="118" y="137.2" width="24" height="112.8" rx="3.5" fill="#4c82b6"/>
+                        <text x="130" y="131.5" font-size="11" fill="#c4dbf5">40.3</text>
+
+                        <rect x="147" y="140.0" width="24" height="110.0" rx="3.5" fill="#7ab2e8"/>
+                        <text x="159" y="134.5" font-size="11" fill="#d9eafc">39.3</text>
+
+                        <rect x="176" y="79.5" width="24" height="170.5" rx="3.5" fill="url(#rvOursGrad)"/>
+                        <text x="188" y="71.5" font-size="12.5" font-weight="700" fill="#b7ff22">60.9</text>
+                        <text x="188" y="55.5" font-size="11" font-weight="700" fill="#43b778">+20.6</text>
+
+                        <text x="130" y="274" font-size="14.5" font-weight="700" fill="#f3f4ef">Seen gAcc</text>
+                      </g>
+
+                      <!-- Group 2: Similar gAcc -->
+                      <g text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">
+                        <rect x="234" y="230.1" width="24" height="19.9" rx="3.5" fill="#525e6e"/>
+                        <text x="246" y="224.5" font-size="11" fill="#a8b0a8">7.1</text>
+
+                        <rect x="263" y="165.4" width="24" height="84.6" rx="3.5" fill="#6f7f94"/>
+                        <text x="275" y="159.5" font-size="11" fill="#bcc4ce">30.2</text>
+
+                        <rect x="292" y="160.7" width="24" height="89.3" rx="3.5" fill="#4c82b6"/>
+                        <text x="304" y="155" font-size="11" fill="#c4dbf5">31.9</text>
+
+                        <rect x="321" y="148.4" width="24" height="101.6" rx="3.5" fill="#7ab2e8"/>
+                        <text x="333" y="142.5" font-size="11" fill="#d9eafc">36.3</text>
+
+                        <rect x="350" y="109.4" width="24" height="140.6" rx="3.5" fill="url(#rvOursGrad)"/>
+                        <text x="362" y="101.5" font-size="12.5" font-weight="700" fill="#b7ff22">50.2</text>
+                        <text x="362" y="85.5" font-size="11" font-weight="700" fill="#5aa3e8">+13.9</text>
+
+                        <text x="304" y="274" font-size="14.5" font-weight="700" fill="#f3f4ef">Similar gAcc</text>
+                      </g>
+
+                      <!-- Group 3: Novel gAcc -->
+                      <g text-anchor="middle" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif">
+                        <rect x="408" y="234.9" width="24" height="15.1" rx="3.5" fill="#525e6e"/>
+                        <text x="420" y="229" font-size="11" fill="#a8b0a8">5.4</text>
+
+                        <rect x="437" y="198.8" width="24" height="51.2" rx="3.5" fill="#6f7f94"/>
+                        <text x="449" y="193" font-size="11" fill="#bcc4ce">18.3</text>
+
+                        <rect x="466" y="202.1" width="24" height="47.9" rx="3.5" fill="#4c82b6"/>
+                        <text x="478" y="196.5" font-size="11" fill="#c4dbf5">17.1</text>
+
+                        <rect x="495" y="196.5" width="24" height="53.5" rx="3.5" fill="#7ab2e8"/>
+                        <text x="507" y="190.5" font-size="11" fill="#d9eafc">19.1</text>
+
+                        <rect x="524" y="161.8" width="24" height="88.2" rx="3.5" fill="url(#rvOursGrad)"/>
+                        <text x="536" y="154" font-size="12.5" font-weight="700" fill="#b7ff22">31.5</text>
+                        <text x="536" y="138" font-size="11" font-weight="700" fill="#f06d6d">+12.4</text>
+
+                        <text x="478" y="274" font-size="14.5" font-weight="700" fill="#f3f4ef">Novel gAcc</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="qual-grid-3">
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-hero-1.svg" alt="RealVLG-11B Seen object example: Yellow banana" loading="lazy" data-zoom data-caption="RealVLG-11B (Seen): “Yellow banana”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--lime-soft); color:var(--lime);">Seen</span>
+                      <span class="qual-query">&ldquo;Yellow banana&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-hero-2.svg" alt="RealVLG-11B Similar object example: Tall white bottle" loading="lazy" data-zoom data-caption="RealVLG-11B (Similar): “Tall white bottle”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--blue-soft); color:var(--blue);">Similar</span>
+                      <span class="qual-query">&ldquo;Tall white bottle&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-hero-3.svg" alt="RealVLG-11B Novel object example: Red dragon toy" loading="lazy" data-zoom data-caption="RealVLG-11B (Novel): “Red dragon toy”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Novel</span>
+                      <span class="qual-query">&ldquo;Red dragon toy&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-seen1-top5.svg" alt="RealVLG-11B Seen object example: White shampoo tube with blue cap" loading="lazy" data-zoom data-caption="RealVLG-11B (Seen): “White shampoo tube with blue cap”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--lime-soft); color:var(--lime);">Seen</span>
+                      <span class="qual-query">&ldquo;White shampoo tube&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-sim3-top5.svg" alt="RealVLG-11B Similar object example: Blue and black screwdriver" loading="lazy" data-zoom data-caption="RealVLG-11B (Similar): “Blue &amp; black screwdriver, thick grip”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--blue-soft); color:var(--blue);">Similar</span>
+                      <span class="qual-query">&ldquo;Blue &amp; black screwdriver&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media"><img src="assets/figures/benchmarks/rv-nov4-top5.svg" alt="RealVLG-11B Novel object example: Gray elephant toy with white tusks" loading="lazy" data-zoom data-caption="RealVLG-11B (Novel): “Gray elephant toy with white tusks”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Novel</span>
+                      <span class="qual-query">&ldquo;Gray elephant toy&rdquo;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Grasp-Anything++ -->
+          <div class="tab-pane" data-tab-pane="benchmarks" data-tab-id="ga">
+            <div class="bench-split">
+              <div class="table-card">
+                <h4 class="table-title">Comparison on Grasp-Anything++ (%)</h4>
+                <p class="table-subtitle">70% Seen and 30% Unseen categories under object- and part-level instructions.</p>
+                <div class="table-scroll">
+                  <table class="acad-table" style="--row-highlight: rgba(67,183,120,0.16); --row-border: rgba(67,183,120,0.45);">
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Input</th>
+                        <th>Seen SR (&uarr;)</th>
+                        <th>Unseen SR (&uarr;)</th>
+                        <th>HM (&uarr;)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>GR-ConvNet<sup>*</sup></td><td>RGB</td><td>37.0</td><td>18.0</td><td>24.2</td></tr>
+                      <tr><td>Det-Seg-Refine<sup>*</sup></td><td>RGB</td><td>30.0</td><td>15.0</td><td>20.0</td></tr>
+                      <tr><td>GG-CNN<sup>*</sup></td><td>RGB</td><td>12.0</td><td>8.0</td><td>9.6</td></tr>
+                      <tr><td>CLIPort</td><td>RGB</td><td>36.0</td><td>26.0</td><td>30.2</td></tr>
+                      <tr><td>LGD + CLIP</td><td>RGB</td><td>48.0</td><td>42.0</td><td>44.8</td></tr>
+                      <tr><td>LLGD</td><td>RGB</td><td>53.0</td><td>39.0</td><td>44.9</td></tr>
+                      <tr><td>MaskGrasp + CLIP</td><td>RGB</td><td>50.0</td><td>46.0</td><td>47.9</td></tr>
+                      <tr><td>LGGD</td><td>RGB</td><td>59.0</td><td>31.0</td><td>40.6</td></tr>
+                      <tr><td>GraspSAM</td><td>RGB</td><td>64.0</td><td><span class="u">62.0</span></td><td><span class="u">63.0</span></td></tr>
+                      <tr><td>GraspMamba + CLIP</td><td>RGB</td><td>69.0</td><td>42.0</td><td>52.2</td></tr>
+                      <tr><td>GraspMamba + SigLIP</td><td>RGB</td><td><span class="u">73.0</span></td><td>44.0</td><td>54.9</td></tr>
+                      <tr><td>InstructGrasp</td><td>RGB<sup>&dagger;</sup></td><td>67.0</td><td>58.0</td><td>62.2</td></tr>
+                      <tr class="ours">
+                        <td>GraspVLM (ours)</td><td>RGB</td>
+                        <td>75.6<span class="gain">+2.6</span></td>
+                        <td>74.0<span class="gain">+12.0</span></td>
+                        <td>74.8<span class="gain">+11.8</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note"><sup>*</sup>Adapted with CLIP text embeddings. <sup>&dagger;</sup>Uses monocular depth estimated from RGB.</p>
+              </div>
+
+              <div class="bench-stack">
+                <div class="insight-box" style="--accent: var(--emerald);">
+                  <div class="insight-stats">
+                    <div class="stat-item"><div class="stat-num">74.0%</div><div class="stat-lbl">Unseen SR</div></div>
+                    <div class="stat-item"><div class="stat-num">+12.0 pts</div><div class="stat-lbl">vs. GraspSAM</div></div>
+                    <div class="stat-item"><div class="stat-num">1.6 pts</div><div class="stat-lbl">Seen-to-Unseen Gap</div></div>
+                  </div>
+                  <p>
+                    Achieves top Seen SR, Unseen SR, and HM under both object- and part-level instructions with minimal generalization drop.
+                  </p>
+                </div>
+
+                <div class="qual-grid-2">
+                  <div class="qual-card">
+                    <div class="qual-media wide"><img src="assets/figures/benchmarks/ga-hero-1.svg" alt="Grasp-Anything++ Seen part-level example: Hold knife at its blade" loading="lazy" data-zoom data-caption="Grasp-Anything++ (Seen, Part-Level): “Hold knife at its blade.”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--lime-soft); color:var(--lime);">Seen &middot; Part</span>
+                      <span class="qual-query">&ldquo;Hold knife at its blade.&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media wide"><img src="assets/figures/benchmarks/ga-uw1-top5.svg" alt="Grasp-Anything++ Seen whole-object example: Take vase by its container" loading="lazy" data-zoom data-caption="Grasp-Anything++ (Seen, Whole-Object): “Take vase by its container.”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--blue-soft); color:var(--blue);">Seen &middot; Whole</span>
+                      <span class="qual-query">&ldquo;Take vase by its container.&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media wide"><img src="assets/figures/benchmarks/ga-hero-2.svg" alt="Grasp-Anything++ Unseen part-level example: Take lamp by its base" loading="lazy" data-zoom data-caption="Grasp-Anything++ (Unseen, Part-Level): “Take lamp by its base.”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Unseen &middot; Part</span>
+                      <span class="qual-query">&ldquo;Take lamp by its base.&rdquo;</span>
+                    </div>
+                  </div>
+                  <div class="qual-card">
+                    <div class="qual-media wide"><img src="assets/figures/benchmarks/ga-up3-top5.svg" alt="Grasp-Anything++ Unseen part-level example: Grasp candle at its wick" loading="lazy" data-zoom data-caption="Grasp-Anything++ (Unseen, Part-Level): “Grasp candle at its wick.”"></div>
+                    <div class="qual-bar">
+                      <span class="qual-tag" style="background:var(--crimson-soft); color:var(--crimson);">Unseen &middot; Part</span>
+                      <span class="qual-query">&ldquo;Grasp candle at its wick.&rdquo;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             E2: Controlled Component Ablations (3-Column Side-by-Side Cards)
+             ================================================================ -->
+        <article id="exp-ablations" class="exp-panel" style="--panel-color: var(--blue);">
+          <div class="exp-panel-header">
+            <div class="exp-panel-kicker">Experiment (2 / 4) &middot; Controlled Ablations</div>
+            <h3 class="exp-panel-title">Controlled Ablations: PGG, PGD &amp; SAGO on OCID-VLG</h3>
+            <p class="exp-panel-desc">
+              Controlled ablations on OCID-VLG verify how PGG, PGD, and SAGO each address a distinct bottleneck of VLM-based grasping.
+            </p>
+          </div>
+
+          <div class="ablation-grid-3">
+            <!-- COL 1: PGG ABLATION (CRIMSON) -->
+            <div class="ablation-card" style="--ab-accent: var(--crimson); --ab-tint: rgba(240,109,109,0.10); --ab-border: rgba(240,109,109,0.32);">
+              <div class="ablation-head">
+                <span class="ablation-badge" style="background:rgba(240,109,109,0.16); color:#fca5a5; border-color:rgba(240,109,109,0.38);">1 &middot; PGG Ablation</span>
+                <h4 class="ablation-title">Cross-Category Transfer</h4>
+                <div class="ablation-kpi">
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num" style="color:#fca5a5;">+40.6</div>
+                    <div class="ablation-kpi-lbl">Novel-Classes</div>
+                  </div>
+                  <div class="ablation-kpi-div"></div>
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num">+35.7</div>
+                    <div class="ablation-kpi-lbl">Novel-Instances</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ablation-table-wrap">
+                <table class="acad-table ablation-table" style="--row-highlight: rgba(183,255,34,0.12); --row-border: rgba(183,255,34,0.42);">
+                  <thead>
+                    <tr>
+                      <th>Variant (J@1)</th>
+                      <th>Multi</th>
+                      <th>Novel-Inst.</th>
+                      <th>Novel-Cls.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>CROG (RGB)</td><td>77.2</td><td>48.3</td><td>14.6</td></tr>
+                    <tr><td>LGGD (RGB)</td><td>85.4</td><td>57.6</td><td>46.0</td></tr>
+                    <tr><td>Direct (w/o <em>D</em><sub>loc</sub>)</td><td>82.2</td><td>20.7</td><td>18.9</td></tr>
+                    <tr><td>PGG (w/o <em>D</em><sub>loc</sub>)</td><td>81.6</td><td>19.2</td><td>17.6</td></tr>
+                    <tr><td>Direct (+ <em>D</em><sub>loc</sub>)</td><td>91.5</td><td>49.9</td><td>27.2</td></tr>
+                    <tr class="ours"><td>PGG (+ <em>D</em><sub>loc</sub>)</td><td>92.3</td><td>85.6</td><td>67.8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ablation-bars">
+                <div>
+                  <div class="bar-row-head"><span>Direct (+ <em>D</em><sub>loc</sub>) &middot; Novel-Classes</span><span>27.2%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:27.2%; background:#64748b;"></div></div>
+                </div>
+                <div>
+                  <div class="bar-row-head"><strong style="color:#fff;">PGG (+ <em>D</em><sub>loc</sub>, Ours) &middot; Novel-Classes</strong><strong style="color:#fca5a5;">67.8%</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:67.8%; background:linear-gradient(90deg, #dc2626, #fca5a5);"></div></div>
+                </div>
+              </div>
+
+              <p class="ablation-foot">
+                Shared grounding prefixes lift Novel-Classes from <strong>27.2% &rarr; 67.8%</strong> J@1 via cross-task transfer.
+              </p>
+            </div>
+
+            <!-- COL 2: PGD ABLATION (LIME) -->
+            <div class="ablation-card" style="--ab-accent: var(--lime); --ab-tint: rgba(183,255,34,0.08); --ab-border: rgba(183,255,34,0.30);">
+              <div class="ablation-head">
+                <span class="ablation-badge" style="background:rgba(183,255,34,0.14); color:var(--lime); border-color:rgba(183,255,34,0.38);">2 &middot; PGD Ablation</span>
+                <h4 class="ablation-title">Parallel Decoding Speed</h4>
+                <div class="ablation-kpi">
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num" style="color:var(--lime);">5.7&times;</div>
+                    <div class="ablation-kpi-lbl">Speedup vs. NTP</div>
+                  </div>
+                  <div class="ablation-kpi-div"></div>
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num">+11.9</div>
+                    <div class="ablation-kpi-lbl">MCSR vs. Fixed</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ablation-table-wrap">
+                <table class="acad-table ablation-table" style="--row-highlight: rgba(183,255,34,0.12); --row-border: rgba(183,255,34,0.42);">
+                  <thead>
+                    <tr>
+                      <th>Decoder</th>
+                      <th>J@1</th>
+                      <th>MCSR</th>
+                      <th>Latency (ms)</th>
+                      <th>Grasps/s</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Token-by-Token</td><td>92.6</td><td>85.5</td><td>1618.6</td><td>2.9</td></tr>
+                    <tr><td>Fixed (<em>L</em> = 4)</td><td>88.3</td><td>82.8</td><td>404.7</td><td>12.2</td></tr>
+                    <tr><td>Fixed (<em>L</em> = 6)</td><td>86.4</td><td>74.2</td><td>261.2</td><td>18.5</td></tr>
+                    <tr><td>Fixed (<em>L</em> = 8)</td><td>84.2</td><td>70.4</td><td>187.0</td><td>28.0</td></tr>
+                    <tr class="ours"><td>PGD (Ours)</td><td>92.3</td><td>86.1</td><td>284.5</td><td>16.8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ablation-bars">
+                <div>
+                  <div class="bar-row-head"><span>Token-by-Token &middot; Throughput</span><span>2.9 grasps/s</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:16%; background:#64748b;"></div></div>
+                </div>
+                <div>
+                  <div class="bar-row-head"><strong style="color:#fff;">PGD (Ours, <em>L</em> = 6) &middot; Throughput</strong><strong style="color:var(--lime);">16.8 grasps/s</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:93%; background:linear-gradient(90deg, #65a30d, var(--lime));"></div></div>
+                </div>
+              </div>
+
+              <p class="ablation-foot">
+                Atomic blocks achieve a <strong>5.7&times; speedup</strong> while preserving accuracy over fixed-slice decoders.
+              </p>
+            </div>
+
+            <!-- COL 3: SAGO ABLATION (BLUE) -->
+            <div class="ablation-card" style="--ab-accent: var(--blue); --ab-tint: rgba(90,163,232,0.10); --ab-border: rgba(90,163,232,0.32);">
+              <div class="ablation-head">
+                <span class="ablation-badge" style="background:rgba(90,163,232,0.16); color:#93c5fd; border-color:rgba(90,163,232,0.40);">3 &middot; SAGO Ablation</span>
+                <h4 class="ablation-title">Set Quality &amp; Diversity</h4>
+                <div class="ablation-kpi">
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num" style="color:#93c5fd;">85.7%</div>
+                    <div class="ablation-kpi-lbl">ACSR (+4.6)</div>
+                  </div>
+                  <div class="ablation-kpi-div"></div>
+                  <div class="ablation-kpi-cell">
+                    <div class="ablation-kpi-num">4.3</div>
+                    <div class="ablation-kpi-lbl">MNRSG (+0.7)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ablation-table-wrap">
+                <table class="acad-table ablation-table" style="--row-highlight: rgba(183,255,34,0.12); --row-border: rgba(183,255,34,0.42);">
+                  <thead>
+                    <tr>
+                      <th>Configuration</th>
+                      <th>ACSR</th>
+                      <th>MCSR</th>
+                      <th>MNRSG</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>SFT Checkpoint</td><td>80.5</td><td>86.1</td><td>3.5</td></tr>
+                    <tr><td>Continued SFT</td><td>81.1</td><td>86.5</td><td>3.6</td></tr>
+                    <tr><td>w/o <em>R</em><sub>tar</sub></td><td>84.0</td><td>88.7</td><td>4.1</td></tr>
+                    <tr><td>w/o <em>R</em><sub>qua</sub></td><td>82.2</td><td>87.2</td><td>4.0</td></tr>
+                    <tr><td>w/o <em>R</em><sub>cmp</sub></td><td>85.6</td><td>89.4</td><td>3.8</td></tr>
+                    <tr><td>GRPO (Token)</td><td>82.5</td><td>87.6</td><td>4.1</td></tr>
+                    <tr><td>GSPO (Sequence)</td><td>82.1</td><td>87.3</td><td>4.0</td></tr>
+                    <tr class="ours"><td>SAGO (Block)</td><td>85.7</td><td>90.0</td><td>4.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ablation-bars">
+                <div>
+                  <div class="bar-row-head"><span>SFT Checkpoint &middot; ACSR</span><span>80.5%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:80.5%; background:#64748b;"></div></div>
+                </div>
+                <div>
+                  <div class="bar-row-head"><strong style="color:#fff;">SAGO (Block, Ours) &middot; ACSR</strong><strong style="color:#93c5fd;">85.7%</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:85.7%; background:linear-gradient(90deg, #2563eb, #93c5fd);"></div></div>
+                </div>
+              </div>
+
+              <p class="ablation-foot">
+                Block-level RL beats GRPO/GSPO by <strong>+3.2 / +3.6 ACSR</strong> and yields <strong>4.3</strong> non-redundant grasps.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             E3: Real-World Cluttered Grasping (300 Trials, 60 Novel Objects)
+             ================================================================ -->
+        <article id="exp-realworld" class="exp-panel" style="--panel-color: var(--amber);">
+          <div class="exp-panel-header">
+            <div class="exp-panel-kicker">Experiment (3 / 4) &middot; Real-World Deployment</div>
+            <h3 class="exp-panel-title">Cluttered Language-Guided Grasping Across 60 Novel Objects</h3>
+            <p class="exp-panel-desc">
+              Deployed on a 6-DoF AgileX PiPER arm with a wrist RealSense D455 across 60 novel everyday objects in ~10-object clutter with 2–3 similar distractors.
+            </p>
+          </div>
+
+          <!-- Platform & Test Objects -->
+          <div class="setup-grid">
+            <figure class="figure-card" style="margin:0;">
+              <div class="figure-canvas light-canvas">
+                <img src="assets/figures/setup-platform-dark.svg" alt="6-DoF AgileX PiPER robotic arm with parallel gripper and wrist RealSense D455" loading="lazy" data-zoom data-light-bg="true" data-caption="(a) Physical grasping platform: 6-DoF AgileX PiPER arm, two-finger parallel gripper, wrist-mounted Intel RealSense D455, and RTX 3090 workstation.">
+              </div>
+              <figcaption class="figure-caption"><strong>(a) Hardware Platform.</strong> AgileX PiPER 6-DoF arm, parallel gripper, wrist D455, and RTX 3090.</figcaption>
+            </figure>
+
+            <figure class="figure-card" style="margin:0;">
+              <div class="figure-canvas light-canvas">
+                <img src="assets/photos/setup-objects-dark.jpg" alt="60 novel everyday test objects spanning 6 categories" loading="lazy" data-zoom data-light-bg="true" data-caption="(b) 60 novel everyday test objects across 6 categories (Food, Household, Electronics, Tools, Deformable, Toys) with zero training overlap.">
+              </div>
+              <figcaption class="figure-caption"><strong>(b) Test Objects.</strong> 60 novel items across 6 everyday categories (zero training overlap).</figcaption>
+            </figure>
+          </div>
+
+          <!-- Quantitative Chart + Multi-Candidate Fallback Table -->
+          <div class="rw-quant-grid">
+            <figure class="figure-card" style="margin:0;">
+              <div class="figure-canvas">
+                <img src="assets/figures/real-world-quantitative-dark.svg?v=2" alt="Real-world grasping success rates across 6 categories and overall" loading="lazy" data-zoom data-caption="Real-world grasping success rates over 6 object categories (50 trials each) and overall (300 trials), with ±1 standard error bars.">
+              </div>
+              <figcaption class="figure-caption">
+                <strong>Cross-Category Success Rates.</strong> GraspVLM (O) leads all 6 categories at <strong>76.0% overall</strong> (+13.7 vs. GPT-6 Astra, +42.0 vs. LGGD; GraspVLM (G) beats RealVLG-R1-7B by +32.3 pts).
+              </figcaption>
+            </figure>
+
+            <div class="table-card">
+              <h4 class="table-title">Multi-Candidate Selection &amp; Inference Latency</h4>
+              <p class="table-subtitle">Top-1 vs. Overall SR (%), Top-1 Failure Recovery (Rec.), and RTX 3090 latency over 300 trials.</p>
+              <div class="table-scroll">
+                <table class="acad-table compact" style="--row-highlight: rgba(240,163,61,0.16); --row-border: rgba(240,163,61,0.48);">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Data</th>
+                      <th>Top-1 &uarr;</th>
+                      <th>Overall &uarr;</th>
+                      <th>Gain</th>
+                      <th>Rec. &uarr;</th>
+                      <th>Time (s) &darr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>GPT-6 Astra</td><td>Zero-shot</td><td>62.3</td><td>62.3</td><td>&mdash;</td><td>&mdash;</td><td>240.2</td></tr>
+                    <tr><td>LGGD</td><td>OCID</td><td>24.7</td><td>34.0</td><td><span class="b">+9.3</span></td><td>12.4</td><td><span class="b">0.043</span></td></tr>
+                    <tr><td>RealVLG-R1-7B</td><td>GraspNet</td><td>36.7</td><td>36.7</td><td>&mdash;</td><td>&mdash;</td><td>4.259</td></tr>
+                    <tr><td>GraspVLM (G)</td><td>GraspNet</td><td>63.0</td><td>69.0</td><td>+6.0</td><td><span class="u">16.2</span></td><td>0.420</td></tr>
+                    <tr><td>GraspVLM (O)<sup>&dagger;</sup></td><td>OCID</td><td><span class="u">66.0</span></td><td><span class="u">69.3</span></td><td>+3.3</td><td>9.8</td><td><span class="u">0.419</span></td></tr>
+                    <tr class="ours">
+                      <td>GraspVLM (O)</td><td>OCID</td>
+                      <td>68.3</td><td>76.0</td><td><span class="u">+7.7</span></td><td>24.2</td><td><span class="u">0.419</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                <sup>&dagger;</sup>Without SAGO. Removing SAGO drops failure recovery from <strong>24.2% to 9.8%</strong> at identical 0.42&thinsp;s latency (<strong>10.2&times; faster</strong> than RealVLG-R1-7B).
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive 6-Category Cluttered Grasping Showcase -->
+          <div class="demo-block">
+            <div class="demo-topbar">
+              <h4 class="demo-heading">Cluttered Grasping Gallery</h4>
+              <div class="demo-topbar-controls">
+                <div class="seg-bar compact-bar" id="wallCategoryBar" role="tablist" aria-label="Select object category" style="--seg-bg: var(--amber-soft); --seg-border: rgba(240,163,61,0.48); --seg-accent: var(--amber);"></div>
+                <button type="button" class="view-toggle-btn" id="wallViewToggle">All 6 Grid</button>
+              </div>
+            </div>
+
+            <!-- Spotlight View (Equal-height 16:9 Execution Video + Uncropped 16:9 Wrist View + 5x2 Chip Strip) -->
+            <div class="dual-media-stage" id="wallSpotlight">
+              <div class="dual-media-row">
+                <div class="media-pane">
+                  <div class="media-pane-bar">
+                    <span class="media-pane-title" id="wallVideoBadge">Food &middot; 84.0% SR &middot; 5&times;</span>
+                    <span class="media-pane-sub">Execution View</span>
+                  </div>
+                  <div class="media-pane-box">
+                    <video id="wallVideo" muted loop playsinline controls preload="metadata"></video>
+                  </div>
+                </div>
+
+                <div class="media-pane">
+                  <div class="media-pane-bar">
+                    <span class="media-pane-title" id="wallTargetName">Red apple</span>
+                    <span class="media-pane-step" id="wallStepLabel">01 / 10</span>
+                  </div>
+                  <div class="media-pane-box">
+                    <img id="wallWristImg" src="assets/figures/wall/food-01.svg?v=raw" alt="Wrist-view grasp prediction" data-zoom>
+                  </div>
+                </div>
+              </div>
+              <div class="object-chips chips-5col" id="wallObjectChips" aria-label="Jump to object in category"></div>
+            </div>
+
+            <!-- Optional All-6 Grid View (lazy-loaded on click) -->
+            <div class="wall-grid-6" id="wallGridWrap" style="display:none;"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             E4: Continuous Table Clearing
+             ================================================================ -->
+        <article id="exp-continuous" class="exp-panel" style="--panel-color: var(--teal);">
+          <div class="exp-panel-header">
+            <div class="exp-panel-kicker">Experiment (4 / 4) &middot; Continuous Clearing</div>
+            <h3 class="exp-panel-title">Continuous Cluttered Table Clearing</h3>
+            <p class="exp-panel-desc">
+              GraspVLM sustains online multi-candidate grasping across evolving 10-object scenes without workspace resets.
+            </p>
+          </div>
+
+          <!-- Interactive 4-Scene Continuous Clearing Player -->
+          <div class="demo-block">
+            <div class="demo-topbar">
+              <h4 class="demo-heading">Continuous Table Clearing</h4>
+              <div class="demo-topbar-controls">
+                <div class="seg-bar compact-bar" id="contSceneBar" role="tablist" aria-label="Select continuous clearing scene" style="--seg-bg: var(--teal-soft); --seg-border: rgba(62,196,190,0.48); --seg-accent: var(--teal);"></div>
+              </div>
+            </div>
+
+            <div class="dual-media-stage">
+              <div class="dual-media-row">
+                <div class="media-pane">
+                  <div class="media-pane-bar">
+                    <span class="media-pane-title" id="contVideoBadge">Scene 1 &middot; 10 Sequential Grasps &middot; 5&times;</span>
+                    <span class="media-pane-sub">Execution View</span>
+                  </div>
+                  <div class="media-pane-box">
+                    <video id="contVideo" muted loop playsinline controls preload="metadata"></video>
+                  </div>
+                </div>
+
+                <div class="media-pane">
+                  <div class="media-pane-bar">
+                    <span class="media-pane-title" id="contTargetName">Camel toy</span>
+                    <span class="media-pane-step" id="contStepLabel">01 / 10</span>
+                  </div>
+                  <div class="media-pane-box">
+                    <img id="contWristImg" src="assets/figures/continuous/scene1-01.svg" alt="Continuous clearing wrist prediction" data-zoom>
+                  </div>
+                </div>
+              </div>
+              <div class="object-chips chips-5col" id="contStepChips" aria-label="Jump to sequential grasp step"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 / Citation
+         ==================================================================== -->
+    <section id="citation" class="section">
+      <div class="container">
+        <h2 class="section-eyebrow">04 / Citation</h2>
+        <div class="bibtex-wrap">
+          <div class="bibtex-bar">
+            <span>BibTeX</span>
+            <button type="button" class="copy-btn" id="copyBibtexBtn">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-code" id="bibtexCode">@article{yan2026graspvlm,
+  title   = {GraspVLM: A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping},
+  author  = {Yan, Sixu and Cao, Zhengheng and Li, Yongkang and Wang, Shikang and Ma, Ke and Liu, Wenyu and Liu, Hangxin and Xia, Tian and Wang, Xinggang},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://graspvlm.github.io/}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">GraspVLM &middot; Open-Vocabulary Robotic Grasping</div>
+        <div class="footer-sub">Huazhong University of Science and Technology (HUST) &middot; Tongji University (TJU) &middot; Peking University (PKU)</div>
+      </div>
+      <a class="back-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/data.js?v=yt"></script>
+  <script src="scripts/main.js?v=4"></script>
+</body>
+</html>
