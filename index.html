@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GraspVLM: A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping</title>
-  <meta name="description" content="GraspVLM is a native vision-language model framework that formulates each grasp pose as an atomic decoding block for efficient and generalizable open-vocabulary grasping.">
+  <title>GraspVLM Project Hub</title>
+  <link rel="icon" type="image/png" href="assets/icons/robotic-hand.png">
+  <link rel="apple-touch-icon" href="assets/icons/robotic-hand.png">
+  <meta name="description" content="GraspVLM is an efficient vision-language model with atomic grasp blocks for generalizable open-vocabulary robotic grasping.">
   <meta property="og:title" content="GraspVLM: Open-Vocabulary Robotic Grasping">
-  <meta property="og:description" content="A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping.">
+  <meta property="og:description" content="An Efficient Vision-Language Model with Atomic Grasp Blocks for Generalizable Open-Vocabulary Robotic Grasping.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/photos/cover_hero_piper_dark.png">
-  <link rel="stylesheet" href="styles/main.css?v=15">
+  <link rel="stylesheet" href="styles/main.css?v=18">
 </head>
 <body id="top">
   <!-- Inline SVG sprite for equal-contributor balance scale icon (matching HTML video cover) -->
@@ -50,7 +52,7 @@
 
       <div class="container hero-content">
         <div class="hero-wordmark">GraspVLM</div>
-        <h1 class="hero-title">A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping</h1>
+        <h1 class="hero-title">An Efficient Vision-Language Model with Atomic Grasp Blocks<br class="hero-title-br"> for Generalizable Open-Vocabulary Robotic Grasping</h1>
 
         <div class="author-meta">
           <p class="author-list">
@@ -124,10 +126,10 @@
         <h2 class="section-eyebrow">01 / Abstract</h2>
         <div class="abstract-box">
           <p>
-            Generating accurate, multi-candidate grasp poses from language instructions in real time remains a key challenge for vision-language models (VLMs). Existing VLM-based methods either rely on task-specific decoders decoupled from the VLM generative space, or directly generate grasp parameters token by token, limiting cross-task knowledge transfer, causing high multi-candidate decoding latency, and failing to optimize overall candidate quality and diversity. To address these limitations, we propose <strong>GraspVLM</strong>, a native VLM framework for efficient and generalizable open-vocabulary grasping. Specifically, it formulates each grasp pose as an atomic decoding block and integrates three core components: (i) <strong>Progressive Grasp Generation (PGG)</strong>, which effectively transfers localization knowledge to open-vocabulary grasp prediction via a Chain-of-Thought (CoT) pipeline; (ii) <strong>Parallel Grasp Decoding (PGD)</strong>, which predicts each grasp block in parallel to reduce decoding latency; and (iii) <strong>Set-Aware Grasp Optimization (SAGO)</strong>, which applies block-level reinforcement learning (RL) to jointly optimize grasp quality and candidate complementarity.
+            Recent advances in vision-language models (VLMs) have opened new avenues for embodied AI and robotics. Despite strong capabilities in visual reasoning and instruction following, open-vocabulary grasping&mdash;requiring accurate, multi-candidate grasp poses in real time&mdash;remains challenging for VLMs. Existing methods either rely on task-specific decoders decoupled from the VLM generative space, or directly generate grasps token by token, limiting cross-task knowledge transfer, causing high decoding latency, and failing to optimize candidate quality and diversity. To address this, we propose <strong>GraspVLM</strong>, a native VLM framework for efficient and generalizable open-vocabulary grasping. It formulates each grasp pose as an atomic decoding block and integrates three components: (i) <strong>Progressive Grasp Generation (PGG)</strong>, transferring localization knowledge to grasping via a Chain-of-Thought (CoT) pipeline; (ii) <strong>Parallel Grasp Decoding (PGD)</strong>, decoding each block in parallel to lower latency; and (iii) <strong>Set-Aware Grasp Optimization (SAGO)</strong>, applying block-level reinforcement learning (RL) to jointly optimize grasp quality and complementarity.
           </p>
           <p>
-            Evaluated with RGB-only inputs on OCID-VLG, RealVLG-11B, and Grasp-Anything++, <strong>GraspVLM</strong> achieves state-of-the-art accuracy and strong cross-category generalization, reduces multi-candidate decoding latency by over fivefold relative to token-by-token decoding, and outperforms supervised as well as token- and sequence-level RL baselines in both candidate accuracy and diversity. In real-world cluttered scenes with novel objects, <strong>GraspVLM</strong> further achieves real-time multi-candidate inference, reliable fallback via complementary candidates, and sustained execution stability in multi-step clutter clearing without workspace resets. Overall, our evaluations demonstrate that <strong>GraspVLM</strong> provides a practical native VLM paradigm for efficient, generalizable, and robust robotic grasping.
+            Evaluated with RGB-only inputs on OCID-VLG, RealVLG-11B, and Grasp-Anything++, <strong>GraspVLM</strong> achieves state-of-the-art accuracy and cross-category generalization, reduces latency by over fivefold versus token-by-token decoding, and outperforms supervised and token- or sequence-level RL baselines in candidate accuracy and diversity. In real-world experiments, <strong>GraspVLM</strong> reaches 76.0% grasping success in 0.42&thinsp;s per candidate set, recovers 24.2% of Top-1 failures via complementary candidates, and sustains multi-step clutter clearing without workspace resets. Overall, <strong>GraspVLM</strong> offers a native VLM paradigm for efficient, generalizable, and robust robotic grasping.
           </p>
         </div>
 
@@ -1043,7 +1045,7 @@
             <button type="button" class="copy-btn" id="copyBibtexBtn">Copy BibTeX</button>
           </div>
           <pre class="bibtex-code" id="bibtexCode">@article{yan2026graspvlm,
-  title   = {GraspVLM: A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping},
+  title   = {GraspVLM: An Efficient Vision-Language Model with Atomic Grasp Blocks for Generalizable Open-Vocabulary Robotic Grasping},
   author  = {Yan, Sixu and Cao, Zhengheng and Li, Yongkang and Wang, Shikang and Ma, Ke and Liu, Wenyu and Liu, Hangxin and Xia, Tian and Wang, Xinggang},
   journal = {arXiv preprint},
   year    = {2026},

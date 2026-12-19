@@ -1,6 +1,6 @@
 # GraspVLM Project Website (`project-hub/`)
 
-Self-contained static academic project page for **GraspVLM: A Native VLM Framework for Efficient and Generalizable Open-Vocabulary Grasping** (`https://graspvlm.github.io/`).
+Self-contained static academic project page for **GraspVLM: An Efficient Vision-Language Model with Atomic Grasp Blocks for Generalizable Open-Vocabulary Robotic Grasping** (`https://graspvlm.github.io/`).
 
 ## Directory Structure
 
