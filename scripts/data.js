@@ -2,7 +2,7 @@
 // Optional YouTube override: set YOUTUBE_ID (e.g. "YOUR_VIDEO_ID")
 // to switch the Presentation Video section from local MP4 to a YouTube embed.
 window.VLG_CONFIG = {
-  YOUTUBE_ID: "CwQwqq7CBtw"
+  YOUTUBE_ID: "rEuFZjSr2eI"
 };
 
 window.VLG_WALL_CATEGORIES = [
